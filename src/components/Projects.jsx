@@ -6,6 +6,7 @@ import { ExternalLink, Settings2 } from 'lucide-react'
 import { GithubIcon } from '@/components/Icons'
 import initialProjects from '@/data/projects.json'
 import ScrollReveal from '@/components/ScrollReveal'
+import { isVideoUrl } from '@/lib/media'
 
 const statusColor = {
   Planned: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20',
@@ -55,11 +56,22 @@ export default function Projects() {
               <div className="h-full flex flex-col bg-[#171717] border border-[#262626] rounded-xl hover:border-[#A3E635]/40 transition-all duration-300 group overflow-hidden">
                 {project.image && (
                   <div className="relative w-full h-52 bg-[#0A0A0A] overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500"
-                    />
+                    {isVideoUrl(project.image) ? (
+                      <video
+                        src={project.image}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-full object-cover opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500"
+                      />
+                    ) : (
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500"
+                      />
+                    )}
                     {/* Seamless dark blend into card surface */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-[#171717]/40 to-transparent pointer-events-none" />
                     <div className="absolute inset-0 bg-gradient-to-r from-[#171717]/30 via-transparent to-[#171717]/30 pointer-events-none" />
