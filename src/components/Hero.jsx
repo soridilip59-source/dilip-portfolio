@@ -1,5 +1,6 @@
 import { Mail, ArrowDown } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/Icons'
+import HeroBackground from '@/components/HeroBackground'
 
 export default function Hero() {
   return (
@@ -7,6 +8,9 @@ export default function Hero() {
       id="home"
       className="min-h-screen flex flex-col items-center justify-center px-6 relative overflow-hidden"
     >
+      {/* Looping background video (Cloudinary / local) */}
+      <HeroBackground />
+
       {/* Background gradient blob */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#A3E635]/5 rounded-full blur-3xl pointer-events-none" />
 
