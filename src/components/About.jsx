@@ -60,7 +60,7 @@ export default function About() {
 
             <div className="flex gap-4">
               <a
-                href="/resume.pdf"
+                href="/resumeofDilip2.pdf"
                 download
                 className="px-5 py-2.5 bg-[#A3E635] text-black font-semibold rounded-lg hover:bg-[#84cc16] transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] text-sm"
               >

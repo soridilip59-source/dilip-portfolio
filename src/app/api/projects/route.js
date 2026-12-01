@@ -1,7 +1,11 @@
+import mongoose from 'mongoose'
 import { connectDB } from '@/lib/mongodb'
 import Project from '@/models/Project'
 import { readProjects, writeProjects } from '@/lib/projectsStore'
 import { getSessionUser } from '@/lib/auth'
+import { sanitizeUrl } from '@/lib/security'
+
+const VALID_STATUSES = new Set(['Planned', 'In Development', 'Completed'])
 
 function normalizeProject(doc) {
   return {
@@ -54,30 +58,51 @@ export async function POST(request) {
     const body = await request.json()
     const { title, description, technologies, github, live, image, status, featured } = body
 
-    if (!title?.trim() || !description?.trim()) {
+    const cleanTitle = typeof title === 'string' ? title.trim() : ''
+    const cleanDescription = typeof description === 'string' ? description.trim() : ''
+    if (!cleanTitle || !cleanDescription) {
       return Response.json(
         { error: 'Title and description are required.' },
         { status: 400 }
       )
     }
+    if (cleanTitle.length > 150 || cleanDescription.length > 2000) {
+      return Response.json(
+        { error: 'Title or description exceeds maximum length.' },
+        { status: 400 }
+      )
+    }
+
+    const cleanGithub = sanitizeUrl(github, { allowRelative: false })
+    const cleanLive = sanitizeUrl(live, { allowRelative: false })
+    const cleanImage = sanitizeUrl(image, { allowRelative: true })
+    if (cleanGithub === null || cleanLive === null || cleanImage === null) {
+      return Response.json(
+        { error: 'Invalid URL provided. Only http/https links (or relative media paths) are allowed.' },
+        { status: 400 }
+      )
+    }
+
+    const cleanStatus = VALID_STATUSES.has(status) ? status : 'In Development'
 
     const techList = Array.isArray(technologies)
-      ? technologies.map((t) => t.trim()).filter(Boolean)
+      ? technologies.map((t) => String(t).trim()).filter(Boolean).slice(0, 20)
       : String(technologies || '')
           .split(',')
           .map((t) => t.trim())
           .filter(Boolean)
+          .slice(0, 20)
 
     const db = await connectDB()
     if (db) {
       const created = await Project.create({
-        title: title.trim(),
-        description: description.trim(),
+        title: cleanTitle,
+        description: cleanDescription,
         technologies: techList,
-        github: github?.trim() || '',
-        live: live?.trim() || '',
-        image: image?.trim() || '',
-        status: status || 'In Development',
+        github: cleanGithub,
+        live: cleanLive,
+        image: cleanImage,
+        status: cleanStatus,
         featured: featured !== undefined ? Boolean(featured) : true,
       })
       return Response.json({ project: normalizeProject(created) }, { status: 201 })
@@ -90,13 +115,13 @@ export async function POST(request) {
 
     const newProject = {
       id: nextId,
-      title: title.trim(),
-      description: description.trim(),
+      title: cleanTitle,
+      description: cleanDescription,
       technologies: techList,
-      github: github?.trim() || '',
-      live: live?.trim() || '',
-      image: image?.trim() || '',
-      status: status || 'In Development',
+      github: cleanGithub,
+      live: cleanLive,
+      image: cleanImage,
+      status: cleanStatus,
       featured: featured !== undefined ? Boolean(featured) : true,
     }
 
@@ -123,24 +148,48 @@ export async function PUT(request) {
       return Response.json({ error: 'Project ID is required.' }, { status: 400 })
     }
 
+    const cleanGithub = github !== undefined ? sanitizeUrl(github, { allowRelative: false }) : undefined
+    const cleanLive = live !== undefined ? sanitizeUrl(live, { allowRelative: false }) : undefined
+    const cleanImage = image !== undefined ? sanitizeUrl(image, { allowRelative: true }) : undefined
+    if (cleanGithub === null || cleanLive === null || cleanImage === null) {
+      return Response.json(
+        { error: 'Invalid URL provided. Only http/https links (or relative media paths) are allowed.' },
+        { status: 400 }
+      )
+    }
+
+    if (title !== undefined && (!String(title).trim() || String(title).trim().length > 150)) {
+      return Response.json({ error: 'Invalid project title.' }, { status: 400 })
+    }
+    if (description !== undefined && (!String(description).trim() || String(description).trim().length > 2000)) {
+      return Response.json({ error: 'Invalid project description.' }, { status: 400 })
+    }
+    if (status !== undefined && !VALID_STATUSES.has(status)) {
+      return Response.json({ error: 'Invalid project status.' }, { status: 400 })
+    }
+
     const techList = Array.isArray(technologies)
-      ? technologies.map((t) => t.trim()).filter(Boolean)
+      ? technologies.map((t) => String(t).trim()).filter(Boolean).slice(0, 20)
       : typeof technologies === 'string'
         ? technologies
             .split(',')
             .map((t) => t.trim())
             .filter(Boolean)
+            .slice(0, 20)
         : undefined
 
     const db = await connectDB()
     if (db) {
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return Response.json({ error: 'Invalid project ID.' }, { status: 400 })
+      }
       const updateFields = {}
-      if (title !== undefined) updateFields.title = title.trim()
-      if (description !== undefined) updateFields.description = description.trim()
+      if (title !== undefined) updateFields.title = String(title).trim()
+      if (description !== undefined) updateFields.description = String(description).trim()
       if (techList !== undefined) updateFields.technologies = techList
-      if (github !== undefined) updateFields.github = github.trim()
-      if (live !== undefined) updateFields.live = live.trim()
-      if (image !== undefined) updateFields.image = image.trim()
+      if (cleanGithub !== undefined) updateFields.github = cleanGithub
+      if (cleanLive !== undefined) updateFields.live = cleanLive
+      if (cleanImage !== undefined) updateFields.image = cleanImage
       if (status !== undefined) updateFields.status = status
       if (featured !== undefined) updateFields.featured = Boolean(featured)
 
@@ -159,12 +208,12 @@ export async function PUT(request) {
 
     const updated = {
       ...projects[index],
-      title: title?.trim() || projects[index].title,
-      description: description?.trim() || projects[index].description,
+      title: title !== undefined ? String(title).trim() : projects[index].title,
+      description: description !== undefined ? String(description).trim() : projects[index].description,
       technologies: techList ?? projects[index].technologies,
-      github: github !== undefined ? github.trim() : projects[index].github,
-      live: live !== undefined ? live.trim() : projects[index].live,
-      image: image !== undefined ? image.trim() : projects[index].image,
+      github: cleanGithub !== undefined ? cleanGithub : projects[index].github,
+      live: cleanLive !== undefined ? cleanLive : projects[index].live,
+      image: cleanImage !== undefined ? cleanImage : projects[index].image,
       status: status || projects[index].status,
       featured: featured !== undefined ? Boolean(featured) : projects[index].featured,
     }
@@ -194,6 +243,9 @@ export async function DELETE(request) {
 
     const db = await connectDB()
     if (db) {
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return Response.json({ error: 'Invalid project ID.' }, { status: 400 })
+      }
       const deleted = await Project.findByIdAndDelete(id)
       if (!deleted) {
         return Response.json({ error: 'Project not found.' }, { status: 404 })

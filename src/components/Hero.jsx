@@ -49,7 +49,7 @@ export default function Hero() {
             View Projects
           </a>
           <a
-            href="/resume.pdf"
+            href="/resumeofDilip2.pdf"
             download
             className="px-6 py-3 border border-[#262626] text-[#EDEDED] font-semibold rounded-lg hover:border-[#A3E635] hover:text-[#A3E635] transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] text-sm"
           >
@@ -60,7 +60,7 @@ export default function Hero() {
         {/* Social Links */}
         <div className="flex items-center justify-center gap-5">
           <a
-            href="https://github.com/"
+            href="https://github.com/dilipkumarsori"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -69,7 +69,7 @@ export default function Hero() {
             <GithubIcon size={22} />
           </a>
           <a
-            href="https://linkedin.com/"
+            href="https://linkedin.com/in/dilipkumarsori"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"

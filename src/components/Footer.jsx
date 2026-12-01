@@ -41,10 +41,10 @@ export default function Footer() {
 
           {/* Social */}
           <div className="flex gap-4">
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors">
+            <a href="https://github.com/dilipkumarsori" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors">
               <GithubIcon size={18} />
             </a>
-            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors">
+            <a href="https://linkedin.com/in/dilipkumarsori" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors">
               <LinkedinIcon size={18} />
             </a>
             <a href="mailto:dilip@example.com" aria-label="Email" className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors">
