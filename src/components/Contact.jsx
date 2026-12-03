@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Mail, Send, CheckCircle2, AlertCircle } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/Icons'
 import ScrollReveal from '@/components/ScrollReveal'
+import { usePortfolio } from '@/components/PortfolioProvider'
 
 function validate(form) {
   const errors = {}
@@ -17,10 +18,15 @@ function validate(form) {
   return errors
 }
 
+function cleanDisplayUrl(url) {
+  return (url || '').replace(/^https?:\/\/(www\.)?/, '')
+}
+
 export default function Contact() {
+  const { contact } = usePortfolio()
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [errors, setErrors] = useState({})
-  const [status, setStatus] = useState(null) // 'success' | 'error' | null
+  const [status, setStatus] = useState(null)
   const [loading, setLoading] = useState(false)
 
   const handleChange = (e) => {
@@ -59,11 +65,11 @@ export default function Contact() {
         <ScrollReveal>
           <div className="mb-14 text-center">
             <p className="text-[#A3E635] text-sm font-medium tracking-widest uppercase mb-2">
-              Get In Touch
+              {contact.eyebrow}
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#EDEDED]">Contact Me</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#EDEDED]">{contact.heading}</h2>
             <p className="text-[#9CA3AF] mt-3 max-w-md mx-auto text-sm">
-              Open to remote opportunities, collaborations, and freelance projects. Feel free to reach out!
+              {contact.description}
             </p>
           </div>
         </ScrollReveal>
@@ -72,60 +78,81 @@ export default function Contact() {
           {/* Contact info */}
           <ScrollReveal delay={80}>
             <div className="space-y-5">
-            <ContactCard icon={<Mail size={18} />} label="Email" value="dilip@example.com" href="mailto:dilip@example.com" />
-            <ContactCard icon={<LinkedinIcon size={18} />} label="LinkedIn" value="linkedin.com/in/dilipkumarsori" href="https://linkedin.com/in/dilipkumarsori" />
-            <ContactCard icon={<GithubIcon size={18} />} label="GitHub" value="github.com/dilipkumarsori" href="https://github.com/dilipkumarsori" />
+              {contact.email && (
+                <ContactCard
+                  icon={<Mail size={18} />}
+                  label="Email"
+                  value={contact.email}
+                  href={`mailto:${contact.email}`}
+                />
+              )}
+              {contact.linkedin && (
+                <ContactCard
+                  icon={<LinkedinIcon size={18} />}
+                  label="LinkedIn"
+                  value={cleanDisplayUrl(contact.linkedin)}
+                  href={contact.linkedin}
+                />
+              )}
+              {contact.github && (
+                <ContactCard
+                  icon={<GithubIcon size={18} />}
+                  label="GitHub"
+                  value={cleanDisplayUrl(contact.github)}
+                  href={contact.github}
+                />
+              )}
 
-            <div className="p-5 bg-[#171717] border border-[#262626] rounded-xl">
-              <p className="text-sm text-[#9CA3AF] leading-relaxed">
-                📍 <span className="text-[#EDEDED]">Bacheli, Chhattisgarh, India</span><br />
-                🕐 Available Mon–Sat, 9 AM – 7 PM IST<br />
-                💬 Usually replies within 24 hours
-              </p>
-            </div>
+              <div className="p-5 bg-[#171717] border border-[#262626] rounded-xl">
+                <p className="text-sm text-[#9CA3AF] leading-relaxed">
+                  📍 <span className="text-[#EDEDED]">{contact.location}</span><br />
+                  🕐 {contact.availability}<br />
+                  💬 {contact.responseTime}
+                </p>
+              </div>
             </div>
           </ScrollReveal>
 
           {/* Contact form */}
           <ScrollReveal delay={160}>
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-            <Field label="Name" name="name" type="text" placeholder="Your name" value={form.name} onChange={handleChange} error={errors.name} />
-            <Field label="Email" name="email" type="email" placeholder="your@email.com" value={form.email} onChange={handleChange} error={errors.email} />
-            <Field label="Subject" name="subject" type="text" placeholder="What is this about?" value={form.subject} onChange={handleChange} error={errors.subject} />
-            <div>
-              <label className="block text-sm text-[#9CA3AF] mb-1.5">Message</label>
-              <textarea
-                name="message"
-                rows={5}
-                placeholder="Tell me more..."
-                value={form.message}
-                onChange={handleChange}
-                className={`w-full px-4 py-3 bg-[#171717] border rounded-lg text-[#EDEDED] placeholder-[#9CA3AF]/50 text-sm resize-none focus:outline-none focus:border-[#A3E635] transition-colors ${
-                  errors.message ? 'border-red-500' : 'border-[#262626]'
-                }`}
-              />
-              {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message}</p>}
-            </div>
-
-            {status === 'success' && (
-              <div className="flex items-center gap-2 text-[#A3E635] text-sm">
-                <CheckCircle2 size={16} /> Message sent! I will get back to you soon.
+              <Field label="Name" name="name" type="text" placeholder="Your name" value={form.name} onChange={handleChange} error={errors.name} />
+              <Field label="Email" name="email" type="email" placeholder="your@email.com" value={form.email} onChange={handleChange} error={errors.email} />
+              <Field label="Subject" name="subject" type="text" placeholder="What is this about?" value={form.subject} onChange={handleChange} error={errors.subject} />
+              <div>
+                <label className="block text-sm text-[#9CA3AF] mb-1.5">Message</label>
+                <textarea
+                  name="message"
+                  rows={5}
+                  placeholder="Tell me more..."
+                  value={form.message}
+                  onChange={handleChange}
+                  className={`w-full px-4 py-3 bg-[#171717] border rounded-lg text-[#EDEDED] placeholder-[#9CA3AF]/50 text-sm resize-none focus:outline-none focus:border-[#A3E635] transition-colors ${
+                    errors.message ? 'border-red-500' : 'border-[#262626]'
+                  }`}
+                />
+                {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message}</p>}
               </div>
-            )}
-            {status === 'error' && (
-              <div className="flex items-center gap-2 text-red-400 text-sm">
-                <AlertCircle size={16} /> Something went wrong. Please try again or email directly.
-              </div>
-            )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full flex items-center justify-center gap-2 py-3 bg-[#A3E635] text-black font-semibold rounded-lg hover:bg-[#84cc16] transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 text-sm"
-            >
-              {loading ? 'Sending…' : <><Send size={15} /> Send Message</>}
-            </button>
-          </form>
+              {status === 'success' && (
+                <div className="flex items-center gap-2 text-[#A3E635] text-sm">
+                  <CheckCircle2 size={16} /> Message sent! I will get back to you soon.
+                </div>
+              )}
+              {status === 'error' && (
+                <div className="flex items-center gap-2 text-red-400 text-sm">
+                  <AlertCircle size={16} /> Something went wrong. Please try again or email directly.
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full flex items-center justify-center gap-2 py-3 bg-[#A3E635] text-black font-semibold rounded-lg hover:bg-[#84cc16] transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 text-sm"
+              >
+                {loading ? 'Sending…' : <><Send size={15} /> Send Message</>}
+              </button>
+            </form>
           </ScrollReveal>
         </div>
       </div>

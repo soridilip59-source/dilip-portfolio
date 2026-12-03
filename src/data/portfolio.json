@@ -1,0 +1,206 @@
+{
+  "home": {
+    "greeting": "👋 Hello, I am",
+    "firstName": "Dilip Kumar",
+    "lastName": "Sori",
+    "title": "Full-Stack Developer",
+    "subtitle": "AI/ML Enthusiast",
+    "bio": "I build modern web applications and explore AI/ML. Passionate about creating solutions that make a real difference in education and community development.",
+    "github": "https://github.com/dilipkumarsori",
+    "linkedin": "https://linkedin.com/in/dilipkumarsori",
+    "email": "dilip@example.com",
+    "resumeUrl": "/resume.pdf"
+  },
+  "about": {
+    "eyebrow": "About Me",
+    "heading": "Who I Am",
+    "paragraphs": [
+      "Hi! I am Dilip Kumar Sori, a passionate Full-Stack Developer from Bacheli, Chhattisgarh, India. My journey into technology began through a curiosity about how software can solve real-world problems, especially in education and rural communities.",
+      "I have worked as an Assistant Teacher and Academic Facilitator at NavGurukul, which gave me a deep appreciation for accessible education and the power of technology to bridge gaps. I now channel that passion into building Full-Stack web applications and exploring AI/ML.",
+      "Currently I am sharpening my skills in Next.js, Node.js, and Machine Learning, working toward remote developer roles and meaningful open-source contributions."
+    ],
+    "highlights": [
+      {
+        "title": "Full-Stack Development",
+        "desc": "Building end-to-end web applications with React, Next.js, Node.js, and MongoDB."
+      },
+      {
+        "title": "AI / ML Exploration",
+        "desc": "Learning machine learning fundamentals and integrating AI APIs like Mistral into real products."
+      },
+      {
+        "title": "Education & Community",
+        "desc": "Former teacher with hands-on experience educating students in Chhattisgarh."
+      }
+    ],
+    "quickFacts": [
+      "📍 Bacheli, Chhattisgarh, India",
+      "🎓 D.El.Ed & ADCA Qualified",
+      "🏆 CTET Primary & CG TET Middle Qualified",
+      "🌐 EF SET English B2 (Score: 55)",
+      "💼 Open to remote & freelance opportunities"
+    ]
+  },
+  "skills": [
+    {
+      "category": "Frontend",
+      "items": [
+        { "name": "HTML", "level": "Proficient" },
+        { "name": "CSS", "level": "Proficient" },
+        { "name": "JavaScript", "level": "Proficient" },
+        { "name": "React.js", "level": "Proficient" },
+        { "name": "Next.js", "level": "Learning" },
+        { "name": "Tailwind CSS", "level": "Proficient" }
+      ]
+    },
+    {
+      "category": "Backend",
+      "items": [
+        { "name": "Node.js", "level": "Intermediate" },
+        { "name": "Express.js", "level": "Intermediate" },
+        { "name": "Python", "level": "Intermediate" },
+        { "name": "FastAPI", "level": "Learning" },
+        { "name": "REST APIs", "level": "Proficient" }
+      ]
+    },
+    {
+      "category": "Database & Tools",
+      "items": [
+        { "name": "MongoDB", "level": "Intermediate" },
+        { "name": "PostgreSQL", "level": "Beginner" },
+        { "name": "Git", "level": "Proficient" },
+        { "name": "GitHub", "level": "Proficient" },
+        { "name": "Postman", "level": "Proficient" }
+      ]
+    },
+    {
+      "category": "AI / ML",
+      "items": [
+        { "name": "NumPy", "level": "Intermediate" },
+        { "name": "Pandas", "level": "Intermediate" },
+        { "name": "Scikit-learn", "level": "Learning" },
+        { "name": "Mistral AI", "level": "Learning" },
+        { "name": "ML Fundamentals", "level": "Learning" }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": 1,
+      "role": "Assistant Teacher",
+      "organization": "Government Middle School, Bacheli Old Market",
+      "duration": "June 2024 – May 2025",
+      "type": "Employment",
+      "description": [
+        "Delivered structured lessons for primary and middle school students.",
+        "Applied D.El.Ed training to classroom management and student engagement.",
+        "Facilitated English communication activities to improve student confidence."
+      ]
+    },
+    {
+      "id": 2,
+      "role": "Teaching Intern",
+      "organization": "Government Middle School, Bacheli Old Market",
+      "duration": "2023 – 2024",
+      "type": "Internship",
+      "description": [
+        "Completed structured teaching internship as part of D.El.Ed programme.",
+        "Assisted senior teachers in lesson planning and student assessments."
+      ]
+    },
+    {
+      "id": 3,
+      "role": "Academic Facilitator",
+      "organization": "NavGurukul Dantewada",
+      "duration": "2023",
+      "type": "Facilitation",
+      "description": [
+        "Facilitated English language learning sessions for young learners.",
+        "Supported student communication skill development programmes.",
+        "Mentored students in academic and personal growth activities."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "degree": "B.Com (Bachelor of Commerce)",
+      "institution": "Pursuing",
+      "year": "Ongoing",
+      "status": "Pursuing"
+    },
+    {
+      "id": 2,
+      "degree": "D.El.Ed (Diploma in Elementary Education)",
+      "institution": "State Education Board",
+      "year": "2025",
+      "status": "Completed"
+    },
+    {
+      "id": 3,
+      "degree": "ADCA (Advanced Diploma in Computer Applications)",
+      "institution": "",
+      "year": "2026",
+      "status": "Completed"
+    },
+    {
+      "id": 4,
+      "degree": "DCA (Diploma in Computer Applications)",
+      "institution": "",
+      "year": "2024",
+      "status": "Completed"
+    },
+    {
+      "id": 5,
+      "degree": "ITI – Diesel Mechanic",
+      "institution": "Industrial Training Institute",
+      "year": "2022",
+      "status": "Completed"
+    },
+    {
+      "id": 6,
+      "degree": "Class 12 (Higher Secondary)",
+      "institution": "DAV Public School, Bacheli",
+      "year": "2019",
+      "status": "Completed"
+    },
+    {
+      "id": 7,
+      "degree": "Class 10 (Secondary)",
+      "institution": "DAV Public School, Bacheli",
+      "year": "",
+      "status": "Completed"
+    }
+  ],
+  "achievements": [
+    {
+      "id": 1,
+      "title": "CTET Primary Qualified",
+      "description": "Central Teacher Eligibility Test — qualified for Primary level teaching.",
+      "icon": "🏆"
+    },
+    {
+      "id": 2,
+      "title": "CG TET Middle Qualified",
+      "description": "Chhattisgarh Teacher Eligibility Test — qualified for Middle level teaching.",
+      "icon": "🏆"
+    },
+    {
+      "id": 3,
+      "title": "EF SET English Proficiency B2",
+      "description": "EF Standard English Test — scored 55, Upper Intermediate (B2) level.",
+      "icon": "🌐"
+    }
+  ],
+  "contact": {
+    "eyebrow": "Get In Touch",
+    "heading": "Contact Me",
+    "description": "Open to remote opportunities, collaborations, and freelance projects. Feel free to reach out!",
+    "email": "dilip@example.com",
+    "linkedin": "https://linkedin.com/in/dilipkumarsori",
+    "github": "https://github.com/dilipkumarsori",
+    "location": "Bacheli, Chhattisgarh, India",
+    "availability": "Available Mon–Sat, 9 AM – 7 PM IST",
+    "responseTime": "Usually replies within 24 hours"
+  }
+}

@@ -1,6 +1,9 @@
+'use client'
+
 import Link from 'next/link'
 import { Mail, Heart, Lock } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/Icons'
+import { usePortfolio } from '@/components/PortfolioProvider'
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -13,6 +16,8 @@ const navLinks = [
 ]
 
 export default function Footer() {
+  const { home } = usePortfolio()
+
   return (
     <footer className="border-t border-[#262626] bg-[#0A0A0A] py-10 px-6">
       <div className="max-w-6xl mx-auto">
@@ -22,7 +27,9 @@ export default function Footer() {
             <p className="text-xl font-bold text-[#EDEDED]">
               DK<span className="text-[#A3E635]">.</span>
             </p>
-            <p className="text-xs text-[#9CA3AF] mt-1">Full-Stack Developer · AI/ML Enthusiast</p>
+            <p className="text-xs text-[#9CA3AF] mt-1">
+              {home.title} · {home.subtitle}
+            </p>
           </div>
 
           {/* Nav */}
@@ -41,21 +48,27 @@ export default function Footer() {
 
           {/* Social */}
           <div className="flex gap-4">
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors">
-              <GithubIcon size={18} />
-            </a>
-            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors">
-              <LinkedinIcon size={18} />
-            </a>
-            <a href="mailto:dilip@example.com" aria-label="Email" className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors">
-              <Mail size={18} />
-            </a>
+            {home.github && (
+              <a href={home.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors">
+                <GithubIcon size={18} />
+              </a>
+            )}
+            {home.linkedin && (
+              <a href={home.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors">
+                <LinkedinIcon size={18} />
+              </a>
+            )}
+            {home.email && (
+              <a href={`mailto:${home.email}`} aria-label="Email" className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors">
+                <Mail size={18} />
+              </a>
+            )}
           </div>
         </div>
 
         <div className="mt-8 pt-6 border-t border-[#1a1a1a] flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-[#9CA3AF] flex items-center justify-center gap-1">
-            © 2026 Dilip Kumar Sori. Built with
+            © 2026 {home.firstName} {home.lastName}. Built with
             <Heart size={12} className="text-[#A3E635] fill-[#A3E635]" />
             using Next.js &amp; Tailwind CSS.
           </p>

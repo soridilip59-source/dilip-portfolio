@@ -1,5 +1,7 @@
-import { skills } from '@/data/skills'
+'use client'
+
 import ScrollReveal from '@/components/ScrollReveal'
+import { usePortfolio } from '@/components/PortfolioProvider'
 
 const levelColor = {
   Proficient: 'bg-[#A3E635]/20 text-[#A3E635] border-[#A3E635]/30',
@@ -9,6 +11,8 @@ const levelColor = {
 }
 
 export default function Skills() {
+  const { skills } = usePortfolio()
+
   return (
     <section id="skills" className="py-24 px-6 bg-[#0D0D0D]">
       <div className="max-w-5xl mx-auto">
@@ -25,18 +29,16 @@ export default function Skills() {
         </ScrollReveal>
 
         <div className="grid sm:grid-cols-2 gap-6">
-          {skills.map(({ category, items }, idx) => (
-            <ScrollReveal key={category} delay={idx * 90}>
-              <div
-                className="h-full p-6 bg-[#171717] border border-[#262626] rounded-xl hover:border-[#A3E635]/30 transition-colors"
-              >
+          {(skills || []).map(({ category, items }, idx) => (
+            <ScrollReveal key={category || idx} delay={idx * 90}>
+              <div className="h-full p-6 bg-[#171717] border border-[#262626] rounded-xl hover:border-[#A3E635]/30 transition-colors">
                 <h3 className="text-[#A3E635] font-semibold text-sm uppercase tracking-wider mb-5">
                   {category}
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {items.map(({ name, level }) => (
+                  {(items || []).map(({ name, level }, i) => (
                     <span
-                      key={name}
+                      key={`${name}-${i}`}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium ${levelColor[level] ?? levelColor['Beginner']}`}
                     >
                       {name}

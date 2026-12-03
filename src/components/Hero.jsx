@@ -1,8 +1,13 @@
+'use client'
+
 import { Mail, ArrowDown } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/Icons'
 import HeroBackground from '@/components/HeroBackground'
+import { usePortfolio } from '@/components/PortfolioProvider'
 
 export default function Hero() {
+  const { home } = usePortfolio()
+
   return (
     <section
       id="home"
@@ -17,27 +22,25 @@ export default function Hero() {
       <div className="max-w-3xl w-full text-center relative z-10">
         {/* Greeting */}
         <p className="text-[#A3E635] text-sm font-medium tracking-widest uppercase mb-4">
-          👋 Hello, I am
+          {home.greeting}
         </p>
 
         {/* Name */}
         <h1 className="text-5xl md:text-7xl font-bold text-[#EDEDED] leading-tight mb-4">
-          Dilip Kumar
-          <span className="text-[#A3E635]"> Sori</span>
+          {home.firstName}
+          <span className="text-[#A3E635]"> {home.lastName}</span>
         </h1>
 
         {/* Title */}
         <p className="text-xl md:text-2xl text-[#9CA3AF] mb-6">
-          Full-Stack Developer{' '}
+          {home.title}{' '}
           <span className="text-[#262626]">|</span>{' '}
-          <span className="text-[#A3E635]/80">AI/ML Enthusiast</span>
+          <span className="text-[#A3E635]/80">{home.subtitle}</span>
         </p>
 
         {/* Bio */}
         <p className="text-[#9CA3AF] text-base md:text-lg max-w-xl mx-auto leading-relaxed mb-10">
-          I build modern web applications and explore AI/ML. Passionate about
-          creating solutions that make a real difference in education and
-          community development.
+          {home.bio}
         </p>
 
         {/* CTA Buttons */}
@@ -49,7 +52,7 @@ export default function Hero() {
             View Projects
           </a>
           <a
-            href="/resume.pdf"
+            href={home.resumeUrl || '/resume.pdf'}
             download
             className="px-6 py-3 border border-[#262626] text-[#EDEDED] font-semibold rounded-lg hover:border-[#A3E635] hover:text-[#A3E635] transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] text-sm"
           >
@@ -59,31 +62,37 @@ export default function Hero() {
 
         {/* Social Links */}
         <div className="flex items-center justify-center gap-5">
-          <a
-            href="https://github.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors"
-          >
-            <GithubIcon size={22} />
-          </a>
-          <a
-            href="https://linkedin.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors"
-          >
-            <LinkedinIcon size={22} />
-          </a>
-          <a
-            href="mailto:dilip@example.com"
-            aria-label="Email"
-            className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors"
-          >
-            <Mail size={22} />
-          </a>
+          {home.github && (
+            <a
+              href={home.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors"
+            >
+              <GithubIcon size={22} />
+            </a>
+          )}
+          {home.linkedin && (
+            <a
+              href={home.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors"
+            >
+              <LinkedinIcon size={22} />
+            </a>
+          )}
+          {home.email && (
+            <a
+              href={`mailto:${home.email}`}
+              aria-label="Email"
+              className="text-[#9CA3AF] hover:text-[#A3E635] transition-colors"
+            >
+              <Mail size={22} />
+            </a>
+          )}
         </div>
       </div>
 

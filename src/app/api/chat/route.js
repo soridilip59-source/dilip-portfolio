@@ -1,21 +1,53 @@
 import { Mistral } from '@mistralai/mistralai'
+import { getPortfolioData } from '@/lib/portfolioStore'
+import { connectDB } from '@/lib/mongodb'
+import Project from '@/models/Project'
+import { readProjects } from '@/lib/projectsStore'
 
-const SYSTEM_PROMPT = `You are an AI assistant for Dilip Kumar Sori's personal developer portfolio.
+async function buildSystemPrompt() {
+  const { data } = await getPortfolioData()
+  let projects = []
+  try {
+    const db = await connectDB()
+    projects = db ? await Project.find().lean() : await readProjects()
+  } catch {
+    projects = await readProjects()
+  }
+
+  const home = data.home || {}
+  const skillsText = (data.skills || [])
+    .map((g) => `${g.category}: ${(g.items || []).map((i) => `${i.name} (${i.level})`).join(', ')}`)
+    .join('; ')
+  const projectsText = projects
+    .map((p) => `${p.title} [${p.status}] — ${p.description}`)
+    .join('; ')
+  const expText = (data.experience || [])
+    .map((e) => `${e.role} at ${e.organization} (${e.duration})`)
+    .join('; ')
+  const eduText = (data.education || [])
+    .map((e) => `${e.degree}${e.institution ? ` (${e.institution})` : ''} - ${e.year || e.status}`)
+    .join('; ')
+  const achText = (data.achievements || [])
+    .map((a) => `${a.title}: ${a.description}`)
+    .join('; ')
+
+  return `You are an AI assistant for ${home.firstName || 'Dilip Kumar'} ${home.lastName || 'Sori'}'s personal developer portfolio.
 You answer questions about Dilip in a friendly, concise, and professional way.
 
 About Dilip:
-- Full name: Dilip Kumar Sori
-- Role: Full-Stack Developer with an interest in AI/ML
-- Location: Bacheli, Chhattisgarh, India
-- Skills: HTML, CSS, JavaScript, React.js, Next.js, Tailwind CSS (frontend); Node.js, Express.js, Python, FastAPI, REST APIs (backend); MongoDB, PostgreSQL, Git, GitHub, Postman (tools); NumPy, Pandas, Scikit-learn, Machine Learning fundamentals, Mistral AI (AI/ML)
-- Projects: SkillBridge AI (planned), Student Performance Predictor (planned), Hostel Maintenance Tracker (in development), CouncilTrack AI (in development)
-- Education: B.Com (Pursuing), D.El.Ed (2025), ADCA (2026), DCA (2024), ITI Diesel Mechanic (2022), Class 12 from DAV Public School Bacheli (2019)
-- Experience: Assistant Teacher at Government Middle School Bacheli (June 2024 – May 2025), Teaching Intern, Academic Facilitator at NavGurukul Dantewada
-- Achievements: CTET Primary qualified, CG TET Middle qualified, EF SET English B2 (Score: 55)
-- Open to: Remote developer roles, internships, freelance projects, collaborations
-- Contact: Available on LinkedIn and GitHub
+- Full name: ${home.firstName || 'Dilip Kumar'} ${home.lastName || 'Sori'}
+- Role: ${home.title || 'Full-Stack Developer'} | ${home.subtitle || 'AI/ML Enthusiast'}
+- Bio: ${home.bio || ''}
+- Location: ${data.contact?.location || 'Bacheli, Chhattisgarh, India'}
+- Skills: ${skillsText}
+- Projects: ${projectsText}
+- Experience: ${expText}
+- Education: ${eduText}
+- Achievements: ${achText}
+- Contact: Email ${data.contact?.email || home.email || ''}, LinkedIn ${data.contact?.linkedin || home.linkedin || ''}, GitHub ${data.contact?.github || home.github || ''}
 
 Keep answers short and helpful. If you don't know something, say you are not sure and suggest they contact Dilip directly.`
+}
 
 export async function POST(request) {
   try {
@@ -33,12 +65,13 @@ export async function POST(request) {
       )
     }
 
+    const systemPrompt = await buildSystemPrompt()
     const client = new Mistral({ apiKey })
 
     const response = await client.chat.complete({
       model: 'mistral-small-latest',
       messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
+        { role: 'system', content: systemPrompt },
         ...messages,
       ],
       maxTokens: 400,
