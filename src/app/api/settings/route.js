@@ -2,6 +2,7 @@ import { connectDB } from '@/lib/mongodb'
 import SiteSettings from '@/models/SiteSettings'
 import { readSettings, writeSettings } from '@/lib/settingsStore'
 import { getSessionUser } from '@/lib/auth'
+import { sanitizeUrl } from '@/lib/security'
 
 export async function GET() {
   try {
@@ -38,7 +39,14 @@ export async function PUT(request) {
 
   try {
     const body = await request.json()
-    const heroVideoUrl = typeof body.heroVideoUrl === 'string' ? body.heroVideoUrl.trim() : ''
+    const heroVideoUrl = sanitizeUrl(body.heroVideoUrl, { allowRelative: true })
+    if (heroVideoUrl === null) {
+      return Response.json(
+        { error: 'Invalid video URL. Only http/https URLs or relative paths are allowed.' },
+        { status: 400 }
+      )
+    }
+
     const rawOpacity = Number(body.heroVideoOpacity)
     const heroVideoOpacity = Number.isFinite(rawOpacity)
       ? Math.min(0.8, Math.max(0.05, rawOpacity))

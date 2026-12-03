@@ -8,6 +8,12 @@ import initialProjects from '@/data/projects.json'
 import ScrollReveal from '@/components/ScrollReveal'
 import { isVideoUrl } from '@/lib/media'
 
+function safeExternalHref(url) {
+  if (!url) return ''
+  const trimmed = String(url).trim()
+  return /^https?:\/\//i.test(trimmed) ? trimmed : ''
+}
+
 const statusColor = {
   Planned: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20',
   'In Development': 'bg-blue-500/10 text-blue-400 border-blue-500/20',
@@ -112,9 +118,9 @@ export default function Projects() {
 
                   {/* Links */}
                   <div className="flex gap-3">
-                    {project.github ? (
+                    {safeExternalHref(project.github) ? (
                       <a
-                        href={project.github}
+                        href={safeExternalHref(project.github)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-1.5 text-xs text-[#9CA3AF] hover:text-[#A3E635] transition-colors"
@@ -126,9 +132,9 @@ export default function Projects() {
                         <GithubIcon size={14} /> GitHub (coming soon)
                       </span>
                     )}
-                    {project.live && (
+                    {safeExternalHref(project.live) && (
                       <a
-                        href={project.live}
+                        href={safeExternalHref(project.live)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-1.5 text-xs text-[#9CA3AF] hover:text-[#A3E635] transition-colors"

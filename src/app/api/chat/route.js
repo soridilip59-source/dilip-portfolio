@@ -3,6 +3,11 @@ import { getPortfolioData } from '@/lib/portfolioStore'
 import { connectDB } from '@/lib/mongodb'
 import Project from '@/models/Project'
 import { readProjects } from '@/lib/projectsStore'
+import { checkRateLimit } from '@/lib/rateLimit'
+
+const ALLOWED_ROLES = new Set(['user', 'assistant'])
+const MAX_MESSAGES = 12
+const MAX_MESSAGE_LENGTH = 1000
 
 async function buildSystemPrompt() {
   const { data } = await getPortfolioData()
@@ -50,17 +55,42 @@ Keep answers short and helpful. If you don't know something, say you are not sur
 }
 
 export async function POST(request) {
+  const { allowed, retryAfterSeconds } = checkRateLimit(request, 'chat', {
+    maxRequests: 20,
+    windowMs: 10 * 60 * 1000,
+  })
+  if (!allowed) {
+    return Response.json(
+      { error: `Too many requests. Please wait ${retryAfterSeconds}s.` },
+      { status: 429, headers: { 'Retry-After': String(retryAfterSeconds) } }
+    )
+  }
+
   try {
     const { messages } = await request.json()
 
-    if (!messages || !Array.isArray(messages)) {
+    if (!Array.isArray(messages) || messages.length === 0) {
       return Response.json({ error: 'Invalid request' }, { status: 400 })
     }
 
-    const apiKey = process.env.MISTRAL_API_KEY
+    const sanitizedMessages = []
+    for (const msg of messages.slice(-MAX_MESSAGES)) {
+      if (!msg || typeof msg !== 'object') continue
+      if (!ALLOWED_ROLES.has(msg.role)) continue
+      if (typeof msg.content !== 'string') continue
+      const content = msg.content.trim().slice(0, MAX_MESSAGE_LENGTH)
+      if (!content) continue
+      sanitizedMessages.push({ role: msg.role, content })
+    }
+
+    if (sanitizedMessages.length === 0) {
+      return Response.json({ error: 'No valid messages provided.' }, { status: 400 })
+    }
+
+    const apiKey = process.env.MISTRAL_API_KEY?.trim()
     if (!apiKey) {
       return Response.json(
-        { error: 'Mistral API key is not configured. Please add MISTRAL_API_KEY to your .env.local file.' },
+        { error: 'Mistral API key is not configured. Please add MISTRAL_API_KEY to your environment.' },
         { status: 503 }
       )
     }
@@ -72,7 +102,7 @@ export async function POST(request) {
       model: 'mistral-small-latest',
       messages: [
         { role: 'system', content: systemPrompt },
-        ...messages,
+        ...sanitizedMessages,
       ],
       maxTokens: 400,
       temperature: 0.7,

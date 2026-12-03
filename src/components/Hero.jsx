@@ -52,7 +52,7 @@ export default function Hero() {
             View Projects
           </a>
           <a
-            href={home.resumeUrl || '/resume.pdf'}
+            href={home.resumeUrl || '/resumeofDilip2.pdf'}
             download
             className="px-6 py-3 border border-[#262626] text-[#EDEDED] font-semibold rounded-lg hover:border-[#A3E635] hover:text-[#A3E635] transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] text-sm"
           >

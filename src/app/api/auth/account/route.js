@@ -2,9 +2,21 @@ import bcrypt from 'bcryptjs'
 import { connectDB } from '@/lib/mongodb'
 import Admin from '@/models/Admin'
 import { getSessionUser, SESSION_COOKIE, signSession } from '@/lib/auth'
+import { checkRateLimit } from '@/lib/rateLimit'
 import { NextResponse } from 'next/server'
 
 export async function PUT(request) {
+  const { allowed, retryAfterSeconds } = checkRateLimit(request, 'account', {
+    maxRequests: 10,
+    windowMs: 15 * 60 * 1000,
+  })
+  if (!allowed) {
+    return NextResponse.json(
+      { error: `Too many attempts. Wait ${retryAfterSeconds}s.` },
+      { status: 429 }
+    )
+  }
+
   const session = await getSessionUser()
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized. Please log in.' }, { status: 401 })
