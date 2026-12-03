@@ -1,0 +1,184 @@
+\documentclass[9pt,a4paper]{article}
+
+\usepackage[top=0.30in, bottom=0.30in, left=0.44in, right=0.44in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+
+% ==================== LINKS CONFIGURATION ====================
+\newcommand{\portfolioUrl}{https://dilip-portfolio-tawny.vercel.app/}
+\newcommand{\githubProfileUrl}{https://github.com/soridilip59-source}
+\newcommand{\linkedinProfileUrl}{https://www.linkedin.com/in/dilip-kumar-sori-2a52aa3a6}
+
+\newcommand{\councilDemoUrl}{https://council-tracker-ruddy.vercel.app/}
+\newcommand{\councilRepoUrl}{https://github.com/soridilip59-source/Council_Tracker}
+\newcommand{\hostelDemoUrl}{https://hostel-maintenance-tracker-ec9s.vercel.app/}
+\newcommand{\aiContentDemoUrl}{https://ai-content-generator-nu-ten.vercel.app/login}
+\newcommand{\weatherDemoUrl}{https://weather-application.vercel.app}
+
+\newcommand{\certDsaUrl}{https://coursera.org/share/c45769c44d64a4b7c2e28de57f3fff50}
+\newcommand{\certPythonUrl}{https://coursera.org/share/09c45e54ab821babbd0fc5ad80b52f15}
+\newcommand{\certExpressUrl}{https://coursera.org/verify/YOUR_EXPRESS_CERT_ID}
+% =============================================================
+
+\definecolor{accent}{HTML}{126E82}
+\definecolor{darktext}{HTML}{1E293B}
+\definecolor{muted}{HTML}{475569}
+\definecolor{pillbg}{HTML}{EEF6F8}
+\definecolor{rulecolor}{HTML}{CBD5E1}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=accent,
+    linkcolor=accent
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Compact section heading style
+\titleformat{\section}
+  {\color{accent}\normalsize\bfseries}
+  {}{0em}{}
+  [\vspace{-5pt}\color{rulecolor}\rule{\textwidth}{0.6pt}\vspace{-2pt}]
+\titlespacing*{\section}{0pt}{4.5pt}{2pt}
+
+% Skill pill helper
+\newcommand{\skillpill}[1]{%
+  \colorbox{pillbg}{\textcolor{darktext}{\scriptsize\textbf{#1}}}\hspace{2pt}%
+}
+
+% Compact bullet list
+\setlist[itemize]{
+  leftmargin=11pt,
+  itemsep=0.5pt,
+  parsep=0pt,
+  topsep=1pt,
+  partopsep=0pt
+}
+
+\begin{document}
+\color{darktext}
+
+% ==================== HEADER ====================
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+  {\LARGE\bfseries\color{accent} Dilip Kumar Sori} &
+  {\footnotesize\href{\portfolioUrl}{Portfolio $\nearrow$} \enspace|\enspace \href{\githubProfileUrl}{GitHub $\nearrow$}} \\
+  {\small\bfseries\color{darktext} Full Stack Developer} &
+  {\footnotesize\href{\linkedinProfileUrl}{LinkedIn $\nearrow$}} \\
+\end{tabularx}
+
+\vspace{2pt}
+{\scriptsize\color{muted}
+Dantewada, Chhattisgarh, India \enspace|\enspace
+\href{mailto:soridilip59@gmail.com}{soridilip59@gmail.com} \enspace|\enspace
++91 9302794710 \enspace|\enspace
+\href{\portfolioUrl}{dilip-portfolio-tawny.vercel.app}
+}
+
+% ==================== PROFILE ====================
+\section*{Profile}
+{\footnotesize
+Full Stack Developer with hands-on experience building responsive, database-driven web applications using \textbf{React.js, Next.js, Node.js, Express.js, and MongoDB}. Skilled in REST API development, JWT authentication, role-based authorization, real-time updates, external API integration, and technical/communication mentoring. Secured \textbf{2nd Position at the NavGurukul Hackathon} for developing a Geolocation API project.
+}
+
+% ==================== TECHNICAL SKILLS ====================
+\section*{Technical Skills}
+{\footnotesize
+\textbf{Frontend:} \skillpill{React.js} \skillpill{Next.js} \skillpill{JavaScript ES6+} \skillpill{Tailwind CSS} \skillpill{HTML5} \skillpill{CSS3} \skillpill{Responsive UI}\\[2pt]
+\textbf{Backend:} \skillpill{Node.js} \skillpill{Express.js} \skillpill{REST APIs} \skillpill{Socket.io} \skillpill{JWT Auth} \skillpill{Zod} \skillpill{Middleware}\\[2pt]
+\textbf{Database \& Tools:} \skillpill{MongoDB} \skillpill{Mongoose} \skillpill{Cloudinary} \skillpill{Google Sheets API} \skillpill{Git/GitHub} \skillpill{Postman} \skillpill{Vercel}\\[2pt]
+\textbf{Soft Skills:} \skillpill{Technical Mentorship} \skillpill{English Facilitation} \skillpill{Communication} \skillpill{Team Collaboration}
+}
+
+% ==================== FEATURED PROJECTS ====================
+\section*{Featured Projects}
+
+% Project 1: CouncilTrack AI
+\textbf{CouncilTrack AI} \hfill {\scriptsize \href{\councilDemoUrl}{Live Demo $\nearrow$} \enspace|\enspace \href{\councilRepoUrl}{GitHub $\nearrow$}} \\
+{\scriptsize\color{muted} React.js $\bullet$ Node.js $\bullet$ Express.js $\bullet$ Tailwind CSS $\bullet$ Socket.io $\bullet$ JWT $\bullet$ Google Sheets API}
+\begin{itemize}\footnotesize
+  \item Built a multi-portal campus governance platform (\textbf{Admin}, \textbf{Council Member}, and \textbf{Public Student Portal}) for \textbf{NavGurukul Dantewada} to manage \textbf{12+ campus councils}, daily/weekly goals, evening reflections, and public council JDs.
+  \item Engineered RESTful APIs with \textbf{JWT auth}, \textbf{RBAC}, \textbf{Zod} validation, \textbf{bcrypt} hashing, goal history tracking, and per-council pagination.
+  \item Integrated real-time updates via \textbf{Socket.io}, \textbf{AI-powered weekly/monthly reports}, dual-mode storage (\textbf{Google Sheets API} + JSON fallback), and automated \textbf{Mon--Sat Discord reminders} via \textbf{node-cron} \& \textbf{GitHub Actions}.
+\end{itemize}
+
+\vspace{2pt}
+
+% Project 2: Hostel Maintenance Tracker
+\textbf{Hostel Maintenance Tracker} \hfill {\scriptsize \href{\hostelDemoUrl}{Live Demo $\nearrow$}} \\
+{\scriptsize\color{muted} React.js $\bullet$ Node.js $\bullet$ Express.js $\bullet$ MongoDB $\bullet$ MERN Stack}
+\begin{itemize}\footnotesize
+  \item Built a full-stack MERN application to report, track, and resolve hostel maintenance issues through a single digital workflow.
+  \item Developed RESTful APIs using Node.js and Express.js with MongoDB and deployed the responsive React.js app on Vercel.
+\end{itemize}
+
+\vspace{2pt}
+
+% Project 3: AI Content Generator
+\textbf{AI Content Generator} \hfill {\scriptsize \href{\aiContentDemoUrl}{Live Demo $\nearrow$}} \\
+{\scriptsize\color{muted} React.js $\bullet$ Node.js $\bullet$ Express.js $\bullet$ MongoDB $\bullet$ Gemini API}
+\begin{itemize}\footnotesize
+  \item Developed an AI-powered platform for generating blogs, emails, study notes, resumes, and rewritten content using the Gemini API.
+  \item Built JWT-based authentication, user-specific content history, and full CRUD operations for saving, searching, and editing content.
+\end{itemize}
+
+\vspace{2pt}
+
+% Project 4: Weather Application
+\textbf{Weather Application} \hfill {\scriptsize \href{\weatherDemoUrl}{Live Demo $\nearrow$}} \\
+{\scriptsize\color{muted} HTML5 $\bullet$ CSS3 $\bullet$ JavaScript $\bullet$ Weather API}
+\begin{itemize}\footnotesize
+  \item Built a responsive app retrieving live weather via Weather API (\texttt{fetch()}, \texttt{async/await}) with city search, validation, and error handling.
+\end{itemize}
+
+% ==================== EXPERIENCE ====================
+\section*{Experience}
+
+\textbf{Academic Facilitator — NavGurukul, Dantewada} \hfill {\scriptsize\color{muted} 3 Months} \\
+{\scriptsize\itshape\color{accent} Technical Mentorship \& Learning Support}
+\begin{itemize}\footnotesize
+  \item Mentored students in JavaScript, REST APIs, debugging, and hands-on web-development project workflows.
+\end{itemize}
+
+\vspace{1.5pt}
+
+\textbf{English Facilitator — NavGurukul, Dantewada} \hfill {\scriptsize\color{muted} 3 Months} \\
+{\scriptsize\itshape\color{accent} Communication Skills \& Peer Facilitation}
+\begin{itemize}\footnotesize
+  \item Conducted interactive English speaking, reading, and writing sessions to build student confidence and workplace communication.
+  \item Tracked learner progress, organized peer-practice activities, and supported students in overcoming communication barriers.
+\end{itemize}
+
+\vspace{1.5pt}
+
+\textbf{Assistant Teacher — Government Middle School, Bacheli} \hfill {\scriptsize\color{muted} Jun 2024 -- May 2025} \\
+{\scriptsize\itshape\color{accent} Teaching \& Student Development}
+\begin{itemize}\footnotesize
+  \item Supported classroom instruction and student participation, developing strong mentoring, organization, and problem-solving skills.
+\end{itemize}
+
+% ==================== EDUCATION ====================
+\section*{Education}
+{\footnotesize
+\textbf{Bachelor of Commerce (B.Com.) — Pursuing} \hfill {\scriptsize\color{muted} Government Arvind College, Kirandul (SMKV, Jagdalpur)} \\[1.5pt]
+\textbf{Diploma in Computer Applications (DCA)} \hfill {\scriptsize\color{muted} 2024}
+}
+
+% ==================== ACHIEVEMENTS & CERTIFICATIONS ====================
+\section*{Achievement \& Certifications}
+{\footnotesize
+\textbf{NavGurukul Hackathon — 2nd Position:} Developed a Geolocation API project demonstrating API integration and problem-solving. \\[2pt]
+\textbf{Professional Certifications:} \\
+Foundations of Data Structures \& Algorithms in Python \hfill {\scriptsize \href{\certDsaUrl}{View Credential $\nearrow$}} \\
+Crash Course on Python \hfill {\scriptsize \href{\certPythonUrl}{View Credential $\nearrow$}} \\
+Express Essentials: Build Powerful Web Apps with Node.js \hfill {\scriptsize \href{\certExpressUrl}{View Credential $\nearrow$}}
+}
+
+\end{document}
